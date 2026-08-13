@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header">
+  <h1>{{ cfg.event.name }}</h1>
+  <p class="tagline">{{ cfg.event.tagline }}</p>
+  <div class="event-meta">
+    {% if cfg.event.date != "TBC" %}<span>📅 {{ cfg.event.date }}</span>{% endif %}
+    {% if cfg.event.time != "TBC" %}<span>🕐 {{ cfg.event.time }}</span>{% endif %}
+    {% if cfg.event.location != "TBC" %}<span>📍 {{ cfg.event.location }}</span>{% endif %}
+    {% if cfg.event.respondby is defined and cfg.event.respondby != "TBC" %}<span>⏳ RSVP by {{ cfg.event.respondby }}</span>{% endif %}
+    {% if cfg.event.email is defined %}<span>✉️ <a href="mailto:{{ cfg.event.email }}">{{ cfg.event.email }}</a></span>{% endif %}
+  </div>
+</div>
+
+<form method="post" action="/rsvp">
+  {% for field in cfg.form.fields %}
+  <div class="field">
+    <label for="{{ field.key }}">
+      {{ field.label }}
+      {% if field.required %}<span class="required-mark"> *</span>{% endif %}
+    </label>
+
+    {% if field.type == "select" %}
+    <select id="{{ field.key }}" name="{{ field.key }}" {% if field.required %}required{% endif %}>
+      <option value="" disabled selected>Please choose…</option>
+      {% for option in field.options %}
+      <option value="{{ option }}">{{ option }}</option>
+      {% endfor %}
+    </select>
+
+    {% elif field.type == "textarea" %}
+    <textarea id="{{ field.key }}" name="{{ field.key }}"
+      {% if field.required %}required{% endif %}></textarea>
+
+    {% else %}
+    <input type="{{ field.type }}" id="{{ field.key }}" name="{{ field.key }}"
+      {% if field.required %}required{% endif %}
+      {% if field.type == "number" %}min="1" max="20"{% endif %}>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="btn">{{ cfg.form.submit_label }}</button>
+</form>
+{% endblock %}

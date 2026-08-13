@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header centre">
+  <div class="big-tick">🎉</div>
+  <h1>Thank you!</h1>
+  <p class="tagline" style="margin-top:0.75rem">
+    {% if updated %}
+    Your RSVP has been updated.
+    {% else %}
+    Your RSVP has been received.
+    {% endif %}
+    <br>
+    I look forward to celebrating with you!
+  </p>
+</div>
+{% endblock %}

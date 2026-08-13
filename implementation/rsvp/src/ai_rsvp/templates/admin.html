@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header">
+  <h1>{{ cfg.event.name }}</h1>
+  <p class="tagline">RSVP responses — {{ responses | length }} total</p>
+</div>
+
+<div class="summary-box">
+  <h3>Summary</h3>
+  {% for answer, count in summary.items() %}
+  <div>{{ answer }}: <strong>{{ count }}</strong></div>
+  {% else %}
+  <div>No responses yet.</div>
+  {% endfor %}
+</div>
+
+<a class="export-link" href="/admin/export">⬇ Download CSV</a>
+
+{% if responses %}
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Received</th>
+        <th>Updated</th>
+        {% for field in cfg.form.fields %}
+        <th>{{ field.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in responses %}
+      <tr>
+        <td>{{ row.id }}</td>
+        <td style="white-space:nowrap;">{{ row.created_at[:16].replace("T", " ") }}</td>
+        <td style="white-space:nowrap;">{{ row.updated_at[:16].replace("T", " ") if row.updated_at else "—" }}</td>
+        {% for field in cfg.form.fields %}
+        <td>{{ row.get(field.key, "") }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p style="text-align:center; color:#888; margin-top:2rem;">No responses yet.</p>
+{% endif %}
+{% endblock %}

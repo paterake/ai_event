@@ -1,0 +1,55 @@
+# Event configuration — all user-facing strings live here, not in code.
+# Fill in the details below once confirmed with Aida.
+
+event:
+  name: "Aida's 60th Birthday"
+  host: "Aida"
+  email: "apoppleston@icloud.com"
+  date: "Friday August 21, 2026"
+  time: "6pm - midnight"
+  location: "Southlands Manor, Southlands Road, Denham, Uxbridge, UB9 4GY"
+  tagline: "Please let us know if you can join us to celebrate!"
+  respondby: "Tuesday July 21, 2026"
+
+form:
+  title: "RSVP"
+  submit_label: "Send my RSVP"
+  fields:
+    - key: name
+      label: "Your name"
+      type: text
+      required: true
+    - key: email
+      label: "Email address"
+      type: email
+      required: true
+    - key: attending
+      label: "Will you be attending?"
+      type: select
+      required: true
+      options:
+        - "Yes, I'll be there!"
+        - "Sorry, I can't make it"
+        - "Not sure yet"
+    - key: guests
+      label: "Number of guests (including yourself)"
+      type: number
+      required: false
+    - key: dietary
+      label: "Any dietary requirements?"
+      type: text
+      required: false
+    - key: message
+      label: "A message for Aida"
+      type: textarea
+      required: false
+
+admin:
+  username: "admin"
+  # Password: set RSVP_ADMIN_PASSWORD env var to override this default.
+  password: "changeme"
+
+storage:
+  # Path to the SQLite database file.
+  # On Render/Railway, set this to a persistent disk path (e.g. /data/rsvp.db).
+  db_path: "./rsvp.db"

@@ -1,0 +1,19 @@
+# Render.com deployment config.
+# Connect this repo on render.com → New Web Service → select this directory.
+services:
+  - type: web
+    name: ai-rsvp
+    runtime: python
+    rootDir: implementation/ai_rsvp
+    buildCommand: pip install uv && uv sync
+    startCommand: uv run uvicorn ai_rsvp.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: RSVP_ADMIN_PASSWORD
+        generateValue: true
+      - key: RSVP_CONFIG
+        value: config/event.yaml
+    # Uncomment to enable a persistent disk (paid tier required):
+    # disk:
+    #   name: rsvp-data
+    #   mountPath: /data
+    #   sizeGB: 1
