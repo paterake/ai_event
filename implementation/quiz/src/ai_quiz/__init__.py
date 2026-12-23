@@ -1,0 +1,1 @@
+"""Family pub quiz generator."""
