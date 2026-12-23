@@ -126,11 +126,12 @@ def generate(
     categories: list[str] | None = None,
     count: int | None = None,
     seed: str | None = None,
+    theme: str | None = None,
 ) -> dict[Path, int]:
     """Write the sheets and return each file written with its question count."""
     if count is not None and count < 1:
         raise QuizError("--count must be 1 or more")
-    paths = find_banks(CONFIG_DIR)
+    paths = find_banks(CONFIG_DIR / theme if theme else CONFIG_DIR)
     unknown = [name for name in categories or [] if name not in paths]
     if unknown:
         raise QuizError(
@@ -163,15 +164,19 @@ def generate(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate quizmaster sheets for a pub quiz")
-    parser.add_argument("--out", default=DEFAULT_OUT, help=f"Output folder (default: {DEFAULT_OUT})")
+    parser.add_argument(
+        "--out", help=f"Output folder (default: {DEFAULT_OUT}, or its THEME subfolder)"
+    )
+    parser.add_argument("--theme", help="Use the question banks in this subfolder of config")
     parser.add_argument("--count", type=int, help="Questions per round (default: all)")
     parser.add_argument("--seed", help="Shuffle the questions; the same seed gives the same quiz")
     parser.add_argument(
         "--category", action="append", help="Round to include; repeatable (default: all)"
     )
     args = parser.parse_args()
+    out = Path(args.out or Path(DEFAULT_OUT, args.theme or "")).expanduser()
     try:
-        written = generate(Path(args.out).expanduser(), args.category, args.count, args.seed)
+        written = generate(out, args.category, args.count, args.seed, args.theme)
     except (QuizError, OSError) as exc:
         sys.exit(f"Error: {exc}")
     for path, questions in written.items():
