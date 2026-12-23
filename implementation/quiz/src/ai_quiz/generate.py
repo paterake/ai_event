@@ -21,6 +21,7 @@ h2 { font-size: 24pt; margin-bottom: 0.2em; break-after: avoid; }
 .q p { margin: 0; }
 .answer { font-weight: bold; }
 .extra { font-size: 15pt; }
+.clue { font-style: italic; }
 section + section { break-before: page; }
 @media print { body { max-width: none; padding: 0; } }
 """
@@ -93,6 +94,8 @@ def _html_round(bank: dict) -> str:
     for number, entry in enumerate(bank["questions"], 1):
         parts.append('<div class="q">')
         parts.append(f"<p>{number}. {escape(str(entry['question']))}</p>")
+        if not _blank(entry.get("clue")):
+            parts.append(f'<p class="clue">Clue: {escape(str(entry["clue"]))}</p>')
         parts.append(f'<p class="answer">Answer: {escape(str(entry["answer"]))}</p>')
         parts.extend(f'<p class="extra">{escape(line)}</p>' for line in _extras(entry))
         parts.append("</div>")
@@ -115,7 +118,10 @@ def render_text(rounds: list[dict]) -> str:
     for bank in rounds:
         blocks.append(f"== {bank['title']} ==\n{bank['instructions']}")
         for number, entry in enumerate(bank["questions"], 1):
-            lines = [f"{number}. {entry['question']}", f"   Answer: {entry['answer']}"]
+            lines = [f"{number}. {entry['question']}"]
+            if not _blank(entry.get("clue")):
+                lines.append(f"   Clue: {entry['clue']}")
+            lines.append(f"   Answer: {entry['answer']}")
             lines.extend(f"   {line}" for line in _extras(entry))
             blocks.append("\n".join(lines))
     return "\n\n".join(blocks) + "\n"

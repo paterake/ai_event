@@ -1,6 +1,6 @@
 # ai_quiz
 
-Generates a family pub quiz from the question banks in `config/`, as sheets for the quizmaster to read out: each question with its answer directly beneath.
+Generates a family pub quiz from the question banks in `config/`, as sheets for the quizmaster to read out: each question with its answer beneath, and a clue in between where the bank has one.
 
 ## Usage
 
@@ -37,6 +37,7 @@ title: "Round heading"
 instructions: "How to score it."
 questions:
   - question: "..."   # required
+    clue: "..."       # optional; printed under the question
     answer: "..."     # required
     detail: "..."     # optional
     note: "..."       # optional
